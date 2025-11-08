@@ -5,14 +5,15 @@ connectTOMongo();
 const app = express()
 const port = 3000
 
+app.use(express.json())
 // available routes
 app.use('/api/auth', require('./routes/auth'))
 app.use('/api/notes', require('./routes/notes'))
  
 
-// app.get('/api/v1/login', (req, res) => {
-//   res.send('Hello login!')
-// })
+app.get('/', (req, res) => {
+  res.send('Hello login!')
+})
 
 
 app.listen(port, () => {
